@@ -1,0 +1,105 @@
+[project]
+name = "shielded-markitdown"
+version = "0.2.0"
+description = "A security-focused preprocessing layer for MarkItDown"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Andy Wong", email = "andywong0797@gmail.com" }
+]
+keywords = [
+    "markitdown",
+    "markdown",
+    "security",
+    "sanitization",
+    "prompt-injection",
+    "llm",
+    "ai-agents",
+    "document-conversion",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+    "Topic :: Security",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+    "markitdown>=0.1.0",
+]
+
+[project.optional-dependencies]
+pdf = [
+    "markitdown[pdf]>=0.1.0",
+    "pymupdf>=1.24",
+]
+docx = [
+    "markitdown[docx]>=0.1.0",
+    "defusedxml>=0.7.1",
+]
+pptx = [
+    "markitdown[pptx]>=0.1.0",
+    "defusedxml>=0.7.1",
+]
+xlsx = [
+    "markitdown[xlsx]>=0.1.0",
+    "defusedxml>=0.7.1",
+]
+ocr = [
+    "pytesseract>=0.3",
+]
+guard = [
+    "transformers>=4.45",
+    "torch>=2.4",
+]
+onnx = [
+    "optimum[onnxruntime]>=1.23",
+]
+dev = [
+    "mypy>=1.15",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.11",
+]
+docs = [
+    "mkdocstrings-python>=1.0",
+    "zensical>=0.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/andyyy0797/shielded-markitdown"
+Repository = "https://github.com/andyyy0797/shielded-markitdown"
+Issues = "https://github.com/andyyy0797/shielded-markitdown/issues"
+Changelog = "https://github.com/andyyy0797/shielded-markitdown/blob/main/CHANGELOG.md"
+Documentation = "https://andyyy0797.github.io/shielded-markitdown/"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+
+[tool.coverage.run]
+branch = true
+source = ["shielded_markitdown"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+
+[project.scripts]
+shielded-markitdown = "shielded_markitdown.cli:main"
+shielded-markitdown-export-onnx = "shielded_markitdown.prompt_guard:export_onnx_main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"

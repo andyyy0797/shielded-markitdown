@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/andyyy0797/shielded-markitdown/blob/main/SECURITY.md
+    about: Please report security issues privately, not in a public issue.
+  - name: Documentation
+    url: https://andyyy0797.github.io/shielded-markitdown/
+    about: Usage, threat model and API reference.
