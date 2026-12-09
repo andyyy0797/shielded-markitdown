@@ -8,9 +8,7 @@ A security-focused preprocessing layer for [Microsoft MarkItDown](https://github
 [![Coverage](https://codecov.io/gh/andyyy0797/shielded-markitdown/branch/main/graph/badge.svg)](https://codecov.io/gh/andyyy0797/shielded-markitdown)
 [![Docs](https://img.shields.io/badge/docs-zensical-6E56CF.svg)](https://andyyy0797.github.io/shielded-markitdown/)
 
-<!-- Enable after the first PyPI release:
 [![PyPI](https://img.shields.io/pypi/v/shielded-markitdown.svg)](https://pypi.org/project/shielded-markitdown/)
--->
 
 ## Why
 
