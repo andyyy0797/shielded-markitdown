@@ -263,7 +263,7 @@ class PdfSanitizer:
                 "Install the 'shielded-markitdown[pdf]' extra to sanitize PDFs."
             ) from error
 
-        document: Any = pymupdf.open(str(source))  # type: ignore[no-untyped-call]
+        document: Any = pymupdf.open(str(source))
         try:
             pages = document.page_count
             document.scrub(

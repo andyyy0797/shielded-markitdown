@@ -23,7 +23,7 @@ def render_pages(source: Path, dpi: int) -> list[bytes]:
             "Install the 'shielded-markitdown[pdf]' extra to rasterize PDFs."
         ) from error
 
-    document: Any = pymupdf.open(str(source))  # type: ignore[no-untyped-call]
+    document: Any = pymupdf.open(str(source))
     try:
         images: list[bytes] = []
         for page in document:

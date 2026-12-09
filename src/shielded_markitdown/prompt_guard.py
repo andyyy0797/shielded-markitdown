@@ -66,7 +66,7 @@ class TransformersPromptScanner:
             ) from error
 
         self._torch = torch
-        self._tokenizer = AutoTokenizer.from_pretrained(  # type: ignore[no-untyped-call]
+        self._tokenizer = AutoTokenizer.from_pretrained(
             model_id, local_files_only=local_files_only
         )
         self._model = AutoModelForSequenceClassification.from_pretrained(
@@ -131,7 +131,7 @@ class OnnxPromptScanner:
         self._model = ORTModelForSequenceClassification.from_pretrained(
             model_id, local_files_only=local_files_only
         )
-        self._tokenizer = AutoTokenizer.from_pretrained(  # type: ignore[no-untyped-call]
+        self._tokenizer = AutoTokenizer.from_pretrained(
             model_id, local_files_only=local_files_only
         )
         self._max_length = max_length

@@ -85,6 +85,17 @@ python_version = "3.11"
 strict = true
 ignore_missing_imports = true
 
+# Optional heavy dependencies (transformers, pymupdf) are untyped and may or may
+# not be installed in a given environment. Keep these modules type-checked without
+# environment-dependent `type: ignore` comments.
+[[tool.mypy.overrides]]
+module = [
+    "shielded_markitdown.prompt_guard",
+    "shielded_markitdown.sanitizers.pdf_sanitizer",
+    "shielded_markitdown.sanitizers.pdf_rasterize",
+]
+disallow_untyped_calls = false
+
 [tool.pytest.ini_options]
 testpaths = ["test"]
 
