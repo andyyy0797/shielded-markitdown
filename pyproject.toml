@@ -112,5 +112,5 @@ shielded-markitdown = "shielded_markitdown.cli:main"
 shielded-markitdown-export-onnx = "shielded_markitdown.prompt_guard:export_onnx_main"
 
 [build-system]
-requires = ["uv_build>=0.13.6,<0.14.0"]
+requires = ["uv_build>=0.13.6,<0.15.0"]
 build-backend = "uv_build"
